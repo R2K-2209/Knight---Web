@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Inter, Orbitron, Silkscreen } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const orbitron = Orbitron({
   weight: ["700", "800", "900"],
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main className="flex-1">{children}</main>
         </SmoothScroll>
+        <SpeedInsights />
       </body>
     </html>
   );
