@@ -344,64 +344,65 @@ export function KnightCurtainFooter() {
           />
         </div>
 
-        {/* Full-Width KNIGHT Display Wordmark — unique mixed-weight italic treatment */}
+        {/* Full-Width KNIGHT — hand-crafted geometric SVG letterforms, no font used */}
         <div className="relative z-10 w-full px-1 sm:px-3">
           <svg
-            viewBox="0 0 1200 230"
+            viewBox="0 0 1200 210"
             aria-hidden="true"
-            className="pointer-events-none block h-[clamp(86px,17.5vw,240px)] w-full select-none"
+            className="pointer-events-none block h-[clamp(86px,17.5vw,240px)] w-full select-none overflow-visible"
           >
-            <defs>
-              <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,900&display=swap');
-                .kw-solid { font-family: 'Inter', 'Arial Black', system-ui, sans-serif; font-weight: 900; font-style: italic; }
-                .kw-outline { font-family: 'Inter', 'Arial Black', system-ui, sans-serif; font-weight: 900; font-style: italic; }
-              `}</style>
-            </defs>
-            {/* Shadow layer for depth */}
-            <text
-              x="601"
-              y="209"
-              textAnchor="middle"
-              textLength="1172"
-              lengthAdjust="spacing"
-              fontSize="210"
-              fill="rgba(0,0,0,0.35)"
-              className="kw-solid"
-            >
-              KNIGHT
-            </text>
-            {/* Solid fill — K I G T in full #ebebeb */}
-            <text
-              x="600"
-              y="208"
-              textAnchor="middle"
-              textLength="1172"
-              lengthAdjust="spacing"
-              fontSize="210"
-              fill="#ebebeb"
-              className="kw-solid"
-            >
-              KNIGHT
-            </text>
-            {/* Outline overlay on N H — gives the "mixed weight" illusion */}
-            <text
-              x="600"
-              y="208"
-              textAnchor="middle"
-              textLength="1172"
-              lengthAdjust="spacing"
-              fontSize="210"
-              fill="none"
-              stroke="#ebebeb"
-              strokeWidth="1.8"
-              opacity="0.55"
-              className="kw-outline"
-            >
-              KNIGHT
-            </text>
-            {/* Thin hairline baseline rule */}
-            <line x1="14" y1="216" x2="1186" y2="216" stroke="#ebebeb" strokeWidth="0.9" opacity="0.18" />
+            <g fill="#ebebeb">
+
+              {/* ═══ K  (x 20 – 168) ═══
+                  Left stem + upper diagonal arm + lower diagonal arm           */}
+              <rect x="20"  y="10" width="36" height="180" />
+              {/* upper arm: parallelogram from stem-mid up to top-right */}
+              <polygon points="56,76  56,106  165,10  165,40" />
+              {/* lower arm: parallelogram from stem-mid down to bottom-right */}
+              <polygon points="56,106  56,136  165,190  165,162" />
+
+              {/* ═══ N  (x 243 – 388) ═══
+                  Two vertical stems + a 36-px-wide diagonal band drawn first
+                  so stems render on top and cover the overlap cleanly          */}
+              <polygon points="279,10  315,10  352,190  316,190" />
+              <rect x="243" y="10" width="36" height="180" />
+              <rect x="352" y="10" width="36" height="180" />
+
+              {/* ═══ I  (x 466 – 521) ═══
+                  Sword-point hexagon — top & bottom are pointed like a dagger.
+                  Unique to Knight; no other letter in KNIGHT has this shape.   */}
+              <polygon points="466,46  493,10  521,46  521,154  493,190  466,154" />
+
+              {/* ═══ G  (x 599 – 749) ═══
+                  C-frame + crossbar in the lower-right quadrant                */}
+              {/* left vertical */}
+              <rect x="599" y="10"  width="36" height="180" />
+              {/* top horizontal */}
+              <rect x="635" y="10"  width="114" height="36" />
+              {/* bottom horizontal */}
+              <rect x="635" y="154" width="114" height="36" />
+              {/* right lower vertical (y 100 → bottom-horiz) */}
+              <rect x="713" y="100" width="36"  height="54" />
+              {/* crossbar (the distinctive G bar pointing inward) */}
+              <rect x="669" y="100" width="80"  height="36" />
+
+              {/* ═══ H  (x 827 – 972) ═══
+                  Two stems + centred crossbar                                  */}
+              <rect x="827" y="10"  width="36" height="180" />
+              <rect x="936" y="10"  width="36" height="180" />
+              {/* crossbar vertically centred at y 82–118 */}
+              <rect x="863" y="82"  width="73" height="36" />
+
+              {/* ═══ T  (x 1050 – 1180) ═══
+                  Full-width top bar + centred vertical stem                    */}
+              <rect x="1050" y="10" width="130" height="36" />
+              {/* stem centred: 1050 + (130-36)/2 = 1097 */}
+              <rect x="1097" y="10" width="36"  height="180" />
+
+            </g>
+
+            {/* hairline baseline anchor — binds all letters to a single ground plane */}
+            <line x1="14" y1="198" x2="1186" y2="198" stroke="#ebebeb" strokeWidth="1" opacity="0.18" />
           </svg>
         </div>
 
