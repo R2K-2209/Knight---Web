@@ -45,6 +45,8 @@ next-env.d.ts
 *.zip
 /Logo.png
 /logo ji.png
+/Gemini_Generated_Image_*.png
+/Untitled design.png
 /varkhen-the-obsidian-oathbreaker/
 /aurencast-the-ivory-oathkeeper/
 /haldreon-the-halo-of-the-forswor/

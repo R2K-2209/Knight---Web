@@ -344,17 +344,15 @@ export function KnightCurtainFooter() {
           />
         </div>
 
-        {/* Full-Width KNIGHT — hand-lettered PNG stretched to full footer width.
-            mix-blend-mode:lighten blends the dark PNG background into the dark
-            footer seamlessly (dark+dark=dark, white stays white — no rectangle). */}
-        <div className="relative z-10 w-full">
+        {/* Full-Width KNIGHT — transparent hand-lettered PNG stretched horizontally across footer */}
+        <div className="relative z-10 w-full px-1 sm:px-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/wordmark-knight.png"
-            alt=""
+            alt="KNIGHT"
             aria-hidden="true"
-            className="pointer-events-none block w-full select-none h-[clamp(86px,17.5vw,240px)]"
-            style={{ objectFit: "fill", mixBlendMode: "lighten" }}
+            className="pointer-events-none block h-[clamp(96px,18.5vw,250px)] w-full select-none"
+            style={{ objectFit: "fill" }}
           />
         </div>
 
