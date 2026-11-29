@@ -112,7 +112,13 @@ export function KnightSparkleField({ className = "" }: KnightSparkleFieldProps) 
       const vh = window.innerHeight || 900;
       const rect = heroEl.getBoundingClientRect();
       // Reveal silky mist cursor layer seamlessly as Hero wave completes (-vh * 0.72)
-      return clamp01((-rect.top - vh * 0.52) / (vh * 0.22));
+      const heroFade = clamp01((-rect.top - vh * 0.52) / (vh * 0.22));
+      const seamEl = document.getElementById("knight-curtain-seam");
+      if (!seamEl) return heroFade;
+      const seamTop = seamEl.getBoundingClientRect().top;
+      // Fade cleanly out as the sticky bottom footer curtain reveals so footer Knight stays crisp
+      const footerFade = clamp01((seamTop - vh * 0.25) / (vh * 0.45));
+      return heroFade * footerFade;
     };
 
     const syncSize = () => {

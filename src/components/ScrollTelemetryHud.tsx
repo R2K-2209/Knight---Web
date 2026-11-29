@@ -11,6 +11,9 @@ export type TelemetryStage =
   | "modes"
   | "timeline"
   | "dashboard"
+  | "benefits"
+  | "stats"
+  | "faq"
   | null;
 
 type ActiveTelemetryStage = Exclude<TelemetryStage, null>;
@@ -23,6 +26,9 @@ const ORDERED_STAGES: readonly ActiveTelemetryStage[] = [
   "modes",
   "timeline",
   "dashboard",
+  "benefits",
+  "stats",
+  "faq",
 ];
 
 const STAGE_LABELS: Record<ActiveTelemetryStage, string> = {
@@ -33,6 +39,9 @@ const STAGE_LABELS: Record<ActiveTelemetryStage, string> = {
   modes: "05 MODES",
   timeline: "06 TIMELINE",
   dashboard: "07 DASHBOARD",
+  benefits: "08 BENEFITS",
+  stats: "09 STATS",
+  faq: "10 FAQ",
 };
 
 const BINARY_TARGET = "01001011 01001110";
@@ -43,8 +52,8 @@ function isTelemetryStageId(id: string): id is ActiveTelemetryStage {
 }
 
 /**
- * Fixed bottom HUD readout visible across #shield ("01 SHIELD") through #dashboard ("07 DASHBOARD")
- * with animated lime chevrons and bit-by-bit binary KN scanner.
+ * Fixed bottom HUD readout visible across #shield ("01 SHIELD") through #faq ("10 FAQ")
+ * with animated lime chevrons, bit-by-bit binary KN scanner, and automatic footer hide guard.
  */
 export function ScrollTelemetryHud() {
   const reducedMotion = useReducedMotion();
@@ -60,6 +69,9 @@ export function ScrollTelemetryHud() {
       modes: 0,
       timeline: 0,
       dashboard: 0,
+      benefits: 0,
+      stats: 0,
+      faq: 0,
     };
 
     const isShieldUncovered = () => {
@@ -70,8 +82,24 @@ export function ScrollTelemetryHud() {
       return rect.top <= vh * 0.22 && rect.bottom >= vh * 0.25;
     };
 
+    const isCurtainOverFooter = (vh: number): boolean => {
+      const faqEl = document.getElementById("faq");
+      if (faqEl && faqEl.getBoundingClientRect().bottom <= vh * 0.48) {
+        return true;
+      }
+      const seamEl = document.getElementById("knight-curtain-seam");
+      if (seamEl && seamEl.getBoundingClientRect().top <= vh * 0.52) {
+        return true;
+      }
+      return false;
+    };
+
     const resolveFallbackStageFromDom = (): TelemetryStage => {
       const vh = window.innerHeight || 900;
+      if (isCurtainOverFooter(vh)) {
+        return null;
+      }
+
       let bestStage: TelemetryStage = null;
       let bestOverlap = 0;
 
@@ -95,6 +123,11 @@ export function ScrollTelemetryHud() {
     };
 
     const pickHighestVisibleStage = (): TelemetryStage => {
+      const vh = window.innerHeight || 900;
+      if (isCurtainOverFooter(vh)) {
+        return null;
+      }
+
       let bestStage: TelemetryStage = null;
       let bestRatio = 0.16;
       for (const stageId of ORDERED_STAGES) {
@@ -110,6 +143,8 @@ export function ScrollTelemetryHud() {
       return bestStage;
     };
 
+    let wasOverFooter = isCurtainOverFooter(window.innerHeight || 900);
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -118,8 +153,16 @@ export function ScrollTelemetryHud() {
             visibleRatios[id] = entry.isIntersecting ? entry.intersectionRatio : 0;
           }
         }
+        const vh = window.innerHeight || 900;
+        const overFooter = isCurtainOverFooter(vh);
+        wasOverFooter = overFooter;
+        if (overFooter) {
+          setActiveStage((prev) => (prev === null ? prev : null));
+          return;
+        }
         const nextStage = pickHighestVisibleStage();
-        setActiveStage(nextStage !== null ? nextStage : resolveFallbackStageFromDom());
+        const resolved = nextStage !== null ? nextStage : resolveFallbackStageFromDom();
+        setActiveStage((prev) => (prev === resolved ? prev : resolved));
       },
       { threshold: [0, 0.16, 0.35, 0.6] },
     );
@@ -146,20 +189,47 @@ export function ScrollTelemetryHud() {
     const onStageEvent = (event: Event) => {
       const custom = event as CustomEvent<{ stage: TelemetryStage }>;
       if (custom.detail && "stage" in custom.detail) {
+        const vh = window.innerHeight || 900;
+        const overFooter = isCurtainOverFooter(vh);
+        wasOverFooter = overFooter;
+        if (overFooter) {
+          setActiveStage((prev) => (prev === null ? prev : null));
+          return;
+        }
         if (custom.detail.stage === null) {
-          setActiveStage(resolveFallbackStageFromDom());
+          const resolved = resolveFallbackStageFromDom();
+          setActiveStage((prev) => (prev === resolved ? prev : resolved));
         } else {
-          setActiveStage(custom.detail.stage);
+          const next = custom.detail.stage;
+          setActiveStage((prev) => (prev === next ? prev : next));
         }
       }
     };
 
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      const overFooter = isCurtainOverFooter(vh);
+      if (overFooter === wasOverFooter) {
+        return;
+      }
+      wasOverFooter = overFooter;
+      if (overFooter) {
+        setActiveStage((prev) => (prev === null ? prev : null));
+      } else {
+        const nextStage = pickHighestVisibleStage();
+        const resolved = nextStage !== null ? nextStage : resolveFallbackStageFromDom();
+        setActiveStage((prev) => (prev === resolved ? prev : resolved));
+      }
+    };
+
     window.addEventListener("knight:telemetry-stage", onStageEvent);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       observer.disconnect();
       mutationObserver.disconnect();
       window.removeEventListener("knight:telemetry-stage", onStageEvent);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

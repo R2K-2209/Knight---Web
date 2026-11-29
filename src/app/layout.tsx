@@ -31,9 +31,6 @@ export const metadata: Metadata = {
   title: "Knight Browser — Child-Safe Browser With Built-In Protection",
   description:
     "Browse without fear. Knight Browser ships with SafeSearch ON, automatic image and text blurring, zero ads or trackers, and live Parent Dashboard sync.",
-  icons: {
-    icon: "/images/knight-logo.png",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

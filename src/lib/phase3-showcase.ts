@@ -842,3 +842,182 @@ export function applyTimeLimitChip(
     };
   });
 }
+
+
+export type CommandCenterViewId = "controls" | "requests" | "limits" | "activity";
+
+export type ParentRequestDuration = "15m" | "1h" | "always";
+
+export type SecurityAlertSeverity = "CRITICAL" | "HIGH" | "MEDIUM";
+
+export interface ChildDeviceProfile {
+  readonly id: string;
+  readonly name: string;
+  readonly ageLabel: string;
+  readonly deviceLabel: string;
+  readonly platform: "Windows 11" | "iPhone 15" | "Android Tablet";
+  readonly pairingCode: string;
+  readonly defaultMode: SecurityModeId;
+  readonly activeStatus: string;
+  readonly screenTimeLabel: string;
+  readonly blockedToday: number;
+  readonly requestsPending: number;
+}
+
+export interface ParentRequestEntry {
+  readonly id: string;
+  readonly url: string;
+  readonly domain: string;
+  readonly category: string;
+  readonly reason: string;
+  readonly requestedAgo: string;
+  readonly childId: string;
+}
+
+export interface LiveAccessGrant {
+  readonly id: string;
+  readonly domain: string;
+  readonly category: string;
+  readonly duration: ParentRequestDuration;
+  readonly durationLabel: string;
+  readonly remainingLabel: string;
+}
+
+export interface SecurityAlertItem {
+  readonly id: string;
+  readonly severity: SecurityAlertSeverity;
+  readonly title: string;
+  readonly detail: string;
+  readonly domain: string;
+  readonly timeAgo: string;
+}
+
+export const CHILD_DEVICE_PROFILES: readonly ChildDeviceProfile[] = [
+  {
+    id: "aarav-win11",
+    name: "Aarav",
+    ageLabel: "Age 11",
+    deviceLabel: "Aarav's Laptop",
+    platform: "Windows 11",
+    pairingCode: "KNT-482-910",
+    defaultMode: "strict",
+    activeStatus: "Online · Studying",
+    screenTimeLabel: "1h 42m today",
+    blockedToday: 14,
+    requestsPending: 3,
+  },
+  {
+    id: "maya-ios",
+    name: "Maya",
+    ageLabel: "Age 14",
+    deviceLabel: "Maya's iPhone 15",
+    platform: "iPhone 15",
+    pairingCode: "KNT-739-204",
+    defaultMode: "moderate",
+    activeStatus: "Active · SafeSearch ON",
+    screenTimeLabel: "54m today",
+    blockedToday: 4,
+    requestsPending: 2,
+  },
+];
+
+export const PENDING_ACCESS_REQUESTS: readonly ParentRequestEntry[] = [
+  {
+    id: "req-desmos",
+    url: "https://www.desmos.com/calculator",
+    domain: "desmos.com",
+    category: "Walled Garden Exception",
+    reason: "Need graphing calculator for Algebra II assignment.",
+    requestedAgo: "2m ago",
+    childId: "aarav-win11",
+  },
+  {
+    id: "req-crashcourse",
+    url: "https://youtube.com/@crashcourse",
+    domain: "youtube.com",
+    category: "Video · Educational",
+    reason: "Daily 30m cap hit — AP World History review playlist.",
+    requestedAgo: "6m ago",
+    childId: "aarav-win11",
+  },
+  {
+    id: "req-robotics-discord",
+    url: "https://discord.com/channels/frc-4012",
+    domain: "discord.com",
+    category: "Social & Chat",
+    reason: "Robotics Team 4012 mentor build sync channel.",
+    requestedAgo: "11m ago",
+    childId: "maya-ios",
+  },
+];
+
+export const DEFAULT_LIVE_GRANTS: readonly LiveAccessGrant[] = [
+  {
+    id: "grant-scratch",
+    domain: "scratch.mit.edu",
+    category: "Creative Coding",
+    duration: "always",
+    durationLabel: "Always",
+    remainingLabel: "Always Allowed",
+  },
+];
+
+export const DASHBOARD_SECURITY_ALERTS: readonly SecurityAlertItem[] = [
+  {
+    id: "alert-proxy",
+    severity: "CRITICAL",
+    title: "Anti-Bypass Proxy Tunnel Halted",
+    detail: "Intercepted encrypted anonymizer lookup and kept SafeSearch locked.",
+    domain: "anon-unblock.net",
+    timeAgo: "4m ago",
+  },
+  {
+    id: "alert-pii",
+    severity: "HIGH",
+    title: "Outbound PII Submission Blocked",
+    detail: "Redacted phone number + OTP pattern before form POST left browser.",
+    domain: "free-prize-quiz.site",
+    timeAgo: "19m ago",
+  },
+  {
+    id: "alert-gambling",
+    severity: "MEDIUM",
+    title: "Search Gambling Banner Masked",
+    detail: "Gambling redirect stripped cleanly from inline query card.",
+    domain: "aviator-bet.com",
+    timeAgo: "38m ago",
+  },
+];
+
+export const DEMO_PARENT_PIN = "1234";
+
+export const REQUEST_DURATION_LABELS: Record<ParentRequestDuration, string> = {
+  "15m": "15m",
+  "1h": "1 Hour",
+  always: "Always",
+};
+
+export function formatGrantCountdown(duration: ParentRequestDuration): string {
+  if (duration === "15m") return "14m 58s left";
+  if (duration === "1h") return "59m 42s left";
+  return "Always Allowed";
+}
+
+export function resolveEffectiveDomainPolicy(
+  rawDomain: string,
+  mode: SecurityModeId,
+  categories: Record<CategoryFilterId, boolean>,
+  overrides: readonly DomainOverrideEntry[] = [],
+  activeGrants: readonly LiveAccessGrant[] = [],
+): PolicyEvaluationResult {
+  const grantOverrides: DomainOverrideEntry[] = activeGrants.map((grant) => ({
+    domain: grant.domain,
+    rule: "allow",
+    note: `Approved Request · ${grant.durationLabel}`,
+  }));
+
+  return evaluateDomainPolicy(rawDomain, mode, categories, [
+    ...overrides,
+    ...grantOverrides,
+  ]);
+}

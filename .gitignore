@@ -40,6 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local installers & unreferenced root logo binary
+# local installers, archives & unreferenced heavyweight binary assets
 *.exe
+*.zip
 /Logo.png
+/logo ji.png
+/varkhen-the-obsidian-oathbreaker/
+/aurencast-the-ivory-oathkeeper/
+/haldreon-the-halo-of-the-forswor/

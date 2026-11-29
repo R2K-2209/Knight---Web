@@ -564,3 +564,59 @@ body {
     transform: none !important;
   }
 }
+
+/* Phase 4: Architectural Blueprint CAD Grid, 5x5 LED Matrix Pulse & Curtain Shadow */
+.knight-blueprint-grid {
+  background-color: var(--color-blueprint);
+  background-image:
+    linear-gradient(to right, rgb(12 14 18 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(12 14 18 / 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgb(12 14 18 / 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(12 14 18 / 0.11) 1px, transparent 1px);
+  background-size:
+    28px 28px,
+    28px 28px,
+    140px 140px,
+    140px 140px;
+}
+
+@keyframes knight-led-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.88);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.knight-led-dot {
+  box-shadow: 0 0 8px rgb(56 249 255 / 0.35);
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.group:hover .knight-led-dot,
+.group:focus-within .knight-led-dot {
+  animation: knight-led-pulse 1.5s ease-in-out var(--led-delay, 0ms) infinite;
+  box-shadow: 0 0 12px rgb(56 249 255 / 0.62);
+}
+
+.knight-curtain-shadow {
+  box-shadow: 0 28px 90px rgb(0 0 0 / 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knight-led-dot,
+  .group:hover .knight-led-dot,
+  .group:focus-within .knight-led-dot {
+    animation: none !important;
+    transform: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

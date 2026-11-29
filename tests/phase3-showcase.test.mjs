@@ -2,9 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   CATEGORY_FILTERS,
+  CHILD_DEVICE_PROFILES,
   CONTROL_BLOCK_PRESETS,
+  DASHBOARD_SECURITY_ALERTS,
   DEFAULT_DOMAIN_OVERRIDES,
+  DEFAULT_LIVE_GRANTS,
   ECOSYSTEM_ROWS,
+  PENDING_ACCESS_REQUESTS,
   SCHEDULE_PRESETS,
   SECURITY_MODES,
   TIME_LIMIT_CHIPS,
@@ -14,8 +18,10 @@ import {
   computeParticleBurstVectors,
   computeTimelineTrackX,
   evaluateDomainPolicy,
+  formatGrantCountdown,
   getModeCategoryPreset,
   normalizeDomainInput,
+  resolveEffectiveDomainPolicy,
 } from "../src/lib/phase3-showcase.ts";
 
 test("phase 3 showcase datasets define expected counts for SHW-02, SHW-03, and SHW-04", () => {
@@ -148,4 +154,65 @@ test("computeTimelineTrackX and applyTimeLimitChip clamp cleanly and stay immuta
 
   const capped = applyTimeLimitChip(updated, "youtube", 500, 180);
   assert.equal(capped.find((c) => c.siteId === "youtube")?.budgetMinutes, 180);
+});
+
+
+test("resolveEffectiveDomainPolicy merges approved live grants while preserving explicit Always Block overrides", () => {
+  assert.ok(CHILD_DEVICE_PROFILES.length >= 2);
+  assert.ok(PENDING_ACCESS_REQUESTS.length >= 3);
+  assert.ok(DASHBOARD_SECURITY_ALERTS.length >= 3);
+  assert.equal(formatGrantCountdown("always"), "Always Allowed");
+
+  const strictPreset = getModeCategoryPreset("strict");
+
+  // Without grants, desmos.com is blocked in Walled Garden mode
+  const walledBlocked = resolveEffectiveDomainPolicy(
+    "desmos.com",
+    "walled-garden",
+    strictPreset,
+    DEFAULT_DOMAIN_OVERRIDES,
+    DEFAULT_LIVE_GRANTS,
+  );
+  assert.equal(walledBlocked.allowed, false);
+
+  // Approving a request adds a temporary/permanent LiveAccessGrant that unblocks it
+  const withGrant = resolveEffectiveDomainPolicy(
+    "desmos.com",
+    "walled-garden",
+    strictPreset,
+    DEFAULT_DOMAIN_OVERRIDES,
+    [
+      ...DEFAULT_LIVE_GRANTS,
+      {
+        id: "grant-desmos",
+        domain: "desmos.com",
+        category: "Walled Garden Exception",
+        duration: "1h",
+        durationLabel: "1 Hour",
+        remainingLabel: formatGrantCountdown("1h"),
+      },
+    ],
+  );
+  assert.equal(withGrant.allowed, true);
+  assert.equal(withGrant.matchedRule, "Always Allow Override");
+
+  // Explicit parent Always Block still overrides a grant
+  const explicitBlockWins = resolveEffectiveDomainPolicy(
+    "aviator-bet.com",
+    "strict",
+    strictPreset,
+    DEFAULT_DOMAIN_OVERRIDES,
+    [
+      {
+        id: "grant-gamble",
+        domain: "aviator-bet.com",
+        category: "Override Test",
+        duration: "15m",
+        durationLabel: "15m",
+        remainingLabel: formatGrantCountdown("15m"),
+      },
+    ],
+  );
+  assert.equal(explicitBlockWins.allowed, false);
+  assert.equal(explicitBlockWins.matchedRule, "Always Block Override");
 });
