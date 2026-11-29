@@ -1,0 +1,566 @@
+@import "tailwindcss";
+
+:root {
+  --color-obsidian: #08090b;
+  --color-slate-surface: #111111;
+  --color-card: #1a1a1a;
+  --color-blueprint: #f4f4f4;
+  --color-blueprint-ink: #0c0e12;
+  --color-electric: #b0f837;
+  --color-electric-mid: #bef837;
+  --color-electric-alt: #38f9ff;
+  --color-electric-deep: #80c910;
+  --color-alert: #ff4228;
+  --color-safe: #22c55e;
+  --color-copy: #a3a3a3;
+  --color-muted: #939393;
+}
+
+@theme inline {
+  --color-obsidian: var(--color-obsidian);
+  --color-slate-surface: var(--color-slate-surface);
+  --color-card: var(--color-card);
+  --color-blueprint: var(--color-blueprint);
+  --color-blueprint-ink: var(--color-blueprint-ink);
+  --color-electric: var(--color-electric);
+  --color-electric-mid: var(--color-electric-mid);
+  --color-electric-alt: var(--color-electric-alt);
+  --color-electric-deep: var(--color-electric-deep);
+  --color-alert: var(--color-alert);
+  --color-safe: var(--color-safe);
+  --color-copy: var(--color-copy);
+  --color-muted: var(--color-muted);
+  --font-display: var(--font-orbitron), "Inter", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-silkscreen), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--color-obsidian);
+  color: #ffffff;
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 2px;
+}
+
+.knight-crt-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.knight-radial-aura {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(176 248 55 / 0.05) 0%,
+    rgb(255 255 255 / 0.02) 38%,
+    transparent 72%
+  );
+}
+
+/* Medal-exact .cta-tear black hover pill with smooth orbiting lime neon glow */
+.cta-tear {
+  position: relative;
+  isolation: isolate;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+@keyframes cta-orbit-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.cta-tear-orbit {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.26s ease;
+  z-index: 1;
+}
+
+.cta-tear:hover .cta-tear-orbit,
+.cta-tear:focus-visible .cta-tear-orbit {
+  opacity: 1;
+}
+
+.cta-tear-orbit-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(280px, 165%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    rgb(176 248 55 / 0.14) 0deg 215deg,
+    rgb(176 248 55 / 0.56) 275deg,
+    #b0f837 325deg,
+    #ecffc7 350deg,
+    #b0f837 358deg,
+    rgb(176 248 55 / 0.14) 360deg
+  );
+  animation: cta-orbit-spin 2.1s linear infinite;
+}
+
+.cta-tear-orbit-mask {
+  position: absolute;
+  inset: 2px;
+  border-radius: 6.5px;
+  background: #08090b;
+  box-shadow: inset 0 0 12px rgb(176 248 55 / 0.12);
+}
+
+.cta-tear:hover,
+.cta-tear:focus-visible {
+  box-shadow:
+    0 0 22px rgb(176 248 55 / 0.28),
+    0 0 8px rgb(176 248 55 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-tear-orbit-spinner {
+    animation: none;
+  }
+}
+
+.cta-tear:hover .cta-tear-chevrons,
+.cta-tear:focus-visible .cta-tear-chevrons {
+  color: var(--color-electric);
+}
+
+.cta-tear-char {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.cta-tear-char-inner {
+  display: inline-block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--char-index, 0) * 18ms);
+}
+
+.cta-tear:hover .cta-tear-char-inner,
+.cta-tear:focus-visible .cta-tear-char-inner {
+  transform: translateY(-105%);
+}
+
+.cta-tear-char-clone {
+  position: absolute;
+  left: 0;
+  top: 105%;
+  display: inline-block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--char-index, 0) * 18ms);
+}
+
+.cta-tear:hover .cta-tear-char-clone,
+.cta-tear:focus-visible .cta-tear-char-clone {
+  transform: translateY(-105%);
+}
+
+.cta-tear-chevrons {
+  display: inline-flex;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transform: translateX(-4px);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    width 0.25s ease;
+}
+
+.cta-tear:hover .cta-tear-chevrons,
+.cta-tear:focus-visible .cta-tear-chevrons {
+  opacity: 1;
+  width: 1.3em;
+  transform: translateX(2px);
+}
+
+@keyframes knight-glitch-scan {
+  0%,
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  90% {
+    opacity: 0.78;
+    transform: translateY(-2px);
+  }
+  94% {
+    opacity: 0.45;
+    transform: translateY(2px);
+  }
+  97% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+.knight-logo-scan {
+  animation: knight-glitch-scan 4.8s infinite;
+}
+
+/* 24-Block Pixelated Headline Wipe & Chromatic Edge Shimmer (#b0f837 Medal lime accent) */
+@keyframes knight-pixel-block-wipe {
+  0% {
+    opacity: 0.96;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.knight-pixel-wipe-block {
+  pointer-events: none;
+  animation: knight-pixel-block-wipe 0.65s steps(4, end);
+  animation-fill-mode: forwards;
+  animation-delay: calc(var(--block-index, 0) * 20ms);
+}
+
+@keyframes knight-chromatic-pulse {
+  0%,
+  84%,
+  100% {
+    text-shadow:
+      0 0 24px rgb(176 248 55 / 0.12),
+      0 0 0 transparent;
+  }
+  88% {
+    text-shadow:
+      -2px 0 0 rgb(176 248 55 / 0.72),
+      2px 0 0 rgb(56 249 255 / 0.55);
+  }
+  92% {
+    text-shadow:
+      1px 0 0 rgb(176 248 55 / 0.55),
+      -1px 0 0 rgb(255 66 40 / 0.35);
+  }
+}
+
+.knight-headline-chromatic {
+  animation: knight-chromatic-pulse 5.2s infinite;
+}
+
+/* #shield PCB Trace Animation */
+@keyframes knight-pcb-flow {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.knight-pcb-trace {
+  stroke-dasharray: 12 8;
+  animation: knight-pcb-flow 4.5s linear infinite;
+}
+
+/* #engine 3D Exploded Isometric Glass Stack */
+.knight-engine-viewport {
+  perspective: 1600px;
+}
+
+.knight-engine-stage {
+  transform-style: preserve-3d;
+}
+
+.knight-engine-layer {
+  transform-style: preserve-3d;
+  transition-property: transform, opacity, border-color, box-shadow;
+  transition-duration: 0ms;
+}
+
+[data-stack-mode="auto"] .knight-engine-layer {
+  transition-duration: 0ms;
+}
+
+[data-stack-mode="exploded"] .knight-engine-layer,
+[data-stack-mode="collapsed"] .knight-engine-layer {
+  transition-duration: 0.52s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Interactive Threat Stamps */
+@keyframes knight-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.knight-stamp-in {
+  animation: knight-stamp-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes knight-stamp-peel {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.72) translateY(-16px);
+  }
+}
+
+.knight-stamp-peel {
+  animation: knight-stamp-peel 0.22s ease-in forwards;
+}
+
+/* Telemetry HUD Chevrons */
+@keyframes knight-telemetry-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.knight-telemetry-chevron {
+  animation: knight-telemetry-pulse 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--chevron-index, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .cta-tear-border-rect,
+  .cta-tear-char-inner,
+  .cta-tear-char-clone,
+  .cta-tear-chevrons {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .cta-tear:hover .cta-tear-char-inner,
+  .cta-tear:focus-visible .cta-tear-char-inner,
+  .cta-tear:hover .cta-tear-char-clone,
+  .cta-tear:focus-visible .cta-tear-char-clone,
+  .cta-tear:hover .cta-tear-chevrons,
+  .cta-tear:focus-visible .cta-tear-chevrons {
+    transform: none !important;
+  }
+
+  .knight-logo-scan,
+  .knight-headline-chromatic,
+  .knight-pcb-trace,
+  .knight-stamp-in,
+  .knight-stamp-peel,
+  .knight-telemetry-chevron {
+    animation: none !important;
+  }
+
+  .knight-pixel-wipe-block {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  [data-stack-mode] .knight-engine-layer {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Phase 3: 3D Flip Wall, Infinite Counter-Marquees, Particle Burst, Carrier Beam & view() Rules */
+.knight-flip-scene {
+  perspective: 1200px;
+}
+
+.knight-flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.66s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.knight-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.knight-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.knight-flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes knight-hover-charge {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.knight-dwell-bar {
+  transform-origin: left center;
+  animation: knight-hover-charge var(--dwell-duration, 500ms) linear forwards;
+}
+
+@keyframes knight-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+@keyframes knight-marquee-right {
+  from {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.knight-marquee-track-left {
+  animation: knight-marquee-left var(--marquee-duration, 62s) linear infinite;
+}
+
+.knight-marquee-track-right {
+  animation: knight-marquee-right var(--marquee-duration, 66s) linear infinite;
+}
+
+@keyframes knight-particle-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--burst-x, 0px), var(--burst-y, -32px), 0) scale(0.25);
+  }
+}
+
+.knight-particle-dot {
+  width: var(--burst-size, 6px);
+  height: var(--burst-size, 6px);
+  animation: knight-particle-burst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes knight-carrier-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(-20%);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(20%);
+  }
+}
+
+.knight-carrier-beam {
+  animation: knight-carrier-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes knight-view-flip-reveal {
+  from {
+    opacity: 0.16;
+    transform: perspective(1400px) rotateY(180deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes knight-eco-drift-left {
+  from {
+    transform: translate3d(2.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(-2.5%, 0, 0);
+  }
+}
+
+@keyframes knight-eco-drift-right {
+  from {
+    transform: translate3d(-2.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(2.5%, 0, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .knight-view-flip-enter {
+      animation: knight-view-flip-reveal 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+
+    .knight-eco-row-left {
+      animation: knight-eco-drift-left 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .knight-eco-row-right {
+      animation: knight-eco-drift-right 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+.knight-eco-row-fallback {
+  transform: translate3d(var(--eco-shift, 0px), 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knight-flip-card {
+    transition-duration: 0.01ms !important;
+  }
+
+  .knight-particle-dot,
+  .knight-carrier-beam,
+  .knight-marquee-track-left,
+  .knight-marquee-track-right,
+  .knight-dwell-bar {
+    animation: none !important;
+    transform: none !important;
+  }
+}

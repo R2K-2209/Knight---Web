@@ -1,0 +1,9 @@
+# Summary: Phase 3 Plan 03 (`03-03-PLAN.md`)
+
+- **Status:** Completed
+- **Requirements:** `SHW-04`
+
+## What Was Built
+- Built [ActivityTimelineScrub.tsx](file:///c:/Users/Ranjit%20Kadam/Documents/Knight-Web/src/components/ActivityTimelineScrub.tsx) (`#timeline`): GSAP `ScrollTrigger` pinned horizontal Activity Timeline scrub (`pin: true`, `pinSpacing: true`, `anticipatePin: 1`, `refreshPriority: 1`, `invalidateOnRefresh: true`) inside a dedicated non-conditional wrapper with `ctx.revert()` cleanup, GPU-composited `--timeline-progress` rail, reduced-motion Prev/Next navigation fallback, and `.knight-carrier-beam` telemetry bridge into `#dashboard`.
+- Built [ParentDashboardPreview.tsx](file:///c:/Users/Ranjit%20Kadam/Documents/Knight-Web/src/components/ParentDashboardPreview.tsx) (`#dashboard`): tilted 3D clickable Parent Dashboard preview linking to `PARENT_DASHBOARD_URL` (`https://knight-dashboard.vercel.app`, `rel="noopener noreferrer"`), interactive child switcher + `Connected` pairing pill, 4 working filter tabs (`Controls`, `Time Limits`, `Activity`, `Overrides`), all 7 quick time-limit chips (`YouTube +30m`, `WhatsApp +20m`, `Instagram +15m`, `Roblox +45m`, `TikTok +15m`, `Netflix +45m`, `Discord +30m`), 4 schedules (`Every Day`, `Weekdays`, `Weekends`, `Custom Days` with selectable weekday chips), custom `Always Block` / `Always Allow` overrides, and toggleable `"Live Sync Feed"` rendering `<ThreatVideoCanvas />` with the `"parent-control"` slot (`/videos/parent-control.mp4`, dynamic uncropped aspect ratio `1920 / 972` via `onAspectRatio`).
+- Updated [page.tsx](file:///c:/Users/Ranjit%20Kadam/Documents/Knight-Web/src/app/page.tsx) to mount `<ControlBlockShowcase />`, `<EcosystemFlipWall />`, `<SecurityModesShowcase />`, `<ActivityTimelineScrub />`, and `<ParentDashboardPreview />` sequentially below `<ExplodedEngineShowcase />` while preserving `#benefits`, `#stats`, and `#faq` Phase 4 anchors (`SECTION_ANCHORS.length === 10`).

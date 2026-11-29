@@ -1,0 +1,14 @@
+{
+  "project_name": "Knight-Web",
+  "workflow": {
+    "mode": "tracer-first",
+    "verify_plans": true,
+    "auto_commit": false
+  },
+  "stack": {
+    "framework": "nextjs-app-router",
+    "styling": "tailwind-v4",
+    "language": "typescript",
+    "motion": ["lenis", "gsap", "motion", "three", "@react-three/fiber", "@react-three/drei", "lottie-react"]
+  }
+}
