@@ -94,16 +94,15 @@ export function KnightLogoMark({
         ) : null}
       </span>
       {showWordmark ? (
-        <span className="relative font-display text-lg font-black uppercase tracking-[0.14em] sm:text-xl">
-          KNIGHT
-          {glitchActive && hovered ? (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-px text-electric opacity-65"
-            >
-              KNIGHT
-            </span>
-          ) : null}
+        <span className="relative inline-flex items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/wordmark-knight.png"
+            alt="KNIGHT"
+            className={`pointer-events-none block h-6 w-[74px] select-none object-fill transition-transform duration-200 sm:h-7 sm:w-[86px] ${
+              glitchActive && hovered ? "scale-[1.03]" : ""
+            }`}
+          />
         </span>
       ) : null}
     </span>
