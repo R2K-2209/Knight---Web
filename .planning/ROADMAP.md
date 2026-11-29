@@ -34,7 +34,11 @@
 
 - **Goal:** Implement Three.js electric-blue plasma transition wave, dashed wireframe spec grid (`#benefits`) with LED dot-matrix icons, pixel-font `#stats`, tabbed `#faq` accordions, and sticky curtain-reveal `<footer>` featuring the interactive 3D Armored Knight Shield Core.
 - **Requirements:** `TRST-01`, `TRST-02`, `TRST-03`
-- **Status:** Pending
+- **Status:** Verified & Ready to Execute (`/gsd-execute-phase 4`)
+- **Plans:** 3 plans
+  - [ ] `04-01-PLAN.md` — Tracer Slice & Foundation: Node v24 strip-types `src/lib/phase4-trust.ts` + `tests/phase4-trust.test.mjs`, CAD blueprint / LED / curtain CSS utilities in `src/app/globals.css`, and 10-stage `ScrollTelemetryHud.tsx` (`08 BENEFITS`..`10 FAQ` + footer hide guard) (`Wave 1`)
+  - [ ] `04-02-PLAN.md` — Plasma Rim Wave, Wireframe Spec Grid, Pixel Stats & FAQ: `PlasmaDividerCanvas` (raw sRGB `#38f9ff`/`#b0f837` Three.js wave), opaque `#f4f4f4` `#benefits` dashed blueprint grid with 5×5 LED icons (`BenefitsBlueprintGrid`), Silkscreen `#stats` counters reading `PRODUCT_STATS` (`PixelStatsBand`), and WAI-ARIA tabbed `PARENTS` / `TECHNICAL` `#faq` accordions (`FaqAccordionSection`) (`Wave 2`)
+  - [ ] `04-03-PLAN.md` — Sticky Curtain Footer & 3D Knight Shield Core: Procedural `ExtrudeGeometry` Three.js Shield Core (`KnightShieldCoreCanvas`) with drag-to-orbit, click pulse + lazy Web Audio synth & mute toggle, 3 swappable armor skins, `ResizeObserver`-guarded sticky curtain `<footer>` + edge-to-edge `KNIGHT` wordmark (`KnightCurtainFooter`), and full `src/app/page.tsx` curtain integration (`Wave 3`)
 
 ## Phase 5: Performance Optimization & Browser QA Pass
 
