@@ -344,53 +344,18 @@ export function KnightCurtainFooter() {
           />
         </div>
 
-        {/* Full-Width KNIGHT — hand-lettered PNG, dark bg removed via SVG luminance filter,
-            scaleX(1.10) spreads letter spacing, shorter height clamp = vertically compact */}
-        <div
-          className="relative z-10 w-full"
-          style={{ transform: "scaleX(1.10)", transformOrigin: "center" }}
-        >
-          <svg
-            viewBox="0 0 1200 148"
+        {/* Full-Width KNIGHT — hand-lettered PNG stretched to full footer width.
+            mix-blend-mode:lighten blends the dark PNG background into the dark
+            footer seamlessly (dark+dark=dark, white stays white — no rectangle). */}
+        <div className="relative z-10 w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/wordmark-knight.png"
+            alt=""
             aria-hidden="true"
-            className="pointer-events-none block h-[clamp(52px,10.5vw,145px)] w-full select-none"
-          >
-            <defs>
-              {/*
-                Filter pipeline:
-                1. luminanceToAlpha  → converts each pixel's brightness to its alpha
-                   (black bg → alpha=0 transparent, white letters → alpha=1 opaque)
-                2. feFlood           → generates a solid #ebebeb fill layer
-                3. feComposite "in"  → clips the #ebebeb flood with the luma mask
-                Result: letterforms appear in #ebebeb, background is fully transparent.
-              */}
-              <filter
-                id="knight-wm"
-                colorInterpolationFilters="sRGB"
-                x="-2%"
-                y="-2%"
-                width="104%"
-                height="104%"
-              >
-                <feColorMatrix type="luminanceToAlpha" result="luma" />
-                <feFlood floodColor="#ebebeb" result="col" />
-                <feComposite in="col" in2="luma" operator="in" />
-              </filter>
-            </defs>
-
-            {/* Image stretched to fill viewBox exactly (preserveAspectRatio="none")
-                so it becomes wider-and-shorter than the original — letters feel
-                more spread and less tall, matching the user's request.         */}
-            <image
-              href="/wordmark-knight.png"
-              x="0"
-              y="0"
-              width="1200"
-              height="148"
-              preserveAspectRatio="none"
-              filter="url(#knight-wm)"
-            />
-          </svg>
+            className="pointer-events-none block w-full select-none h-[clamp(86px,17.5vw,240px)]"
+            style={{ objectFit: "fill", mixBlendMode: "lighten" }}
+          />
         </div>
 
         {/* Bottom-Right Dotted Oval Copyright Seal matching Medal © 2026 stamp */}
