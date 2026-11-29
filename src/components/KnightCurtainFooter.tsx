@@ -22,42 +22,51 @@ import { KnightShieldCoreCanvas } from "@/components/KnightShieldCoreCanvas";
 
 const FOOTER_LINK_COLUMNS = [
   {
-    heading: "Platforms",
+    heading: "Company",
     links: [
-      { label: INSTALLERS.windows.label, href: INSTALLERS.windows.downloadRoute || "/download", external: false },
-      { label: INSTALLERS.ios.label, href: INSTALLERS.ios.downloadRoute || "/download/ios", external: false },
-      { label: INSTALLERS.android.label, href: INSTALLERS.android.downloadRoute || "/download/android", external: false },
+      { label: "About", href: "/about", external: false },
+      { label: "Careers", href: "/careers", external: false },
+      { label: "Blog", href: "/blog", external: false },
+      { label: "Press Kit", href: "/press", external: false },
+    ],
+  },
+  {
+    heading: "Product",
+    links: [
+      { label: "Features", href: "#shield", external: false },
+      { label: "Knight Browser", href: "/download", external: false },
+      { label: "Mobile App", href: "/download/ios", external: false },
+      { label: "Download Windows", href: INSTALLERS.windows.downloadRoute || "/download", external: false },
+      { label: "Download iOS", href: INSTALLERS.ios.downloadRoute || "/download/ios", external: false },
+      { label: "Download Android", href: INSTALLERS.android.downloadRoute || "/download/android", external: false },
       { label: "Install Guide", href: "/download", external: false },
+      { label: "Knight Premium", href: "/premium", external: false },
     ],
   },
   {
-    heading: "Protection",
+    heading: "Resources",
     links: [
-      { label: "Live Blur Shield", href: "#shield", external: false },
-      { label: "Core Engine", href: "#engine", external: false },
-      { label: "Website Blocked", href: "#control", external: false },
-      { label: "App Ecosystem", href: "#ecosystem", external: false },
-      { label: "Security Modes", href: "#modes", external: false },
-      { label: "Activity Timeline", href: "#timeline", external: false },
-    ],
-  },
-  {
-    heading: "Parent Sync",
-    links: [
+      { label: "Compare Browsers", href: "/compare", external: false },
+      { label: "Learn", href: "/learn", external: false },
+      { label: "What's New", href: "/changelog", external: false },
+      { label: "Best Child Browsers", href: "/guides/child-browsers", external: false },
+      { label: "Parental Controls Guide", href: "/guides/parental-controls", external: false },
+      { label: "Knight vs Chrome", href: "/compare/chrome", external: false },
       { label: "Parent Dashboard", href: PARENT_DASHBOARD_URL, external: true },
-      { label: "Time Budgets", href: "#dashboard", external: false },
-      { label: "Specifications", href: "#benefits", external: false },
-      { label: "Verified Specs", href: "#stats", external: false },
-      { label: "Parent & Tech FAQ", href: "#faq", external: false },
+      { label: "Developer SDK", href: "/sdk", external: false },
     ],
   },
   {
-    heading: "Architecture",
+    heading: "Support",
     links: [
-      { label: "Zero Extensions", href: "#benefits", external: false },
-      { label: "SafeSearch Lock", href: "#shield", external: false },
-      { label: "Anti-Bypass VPN", href: "#modes", external: false },
-      { label: "Zero Trackers", href: "#stats", external: false },
+      { label: "Help Center", href: "/help", external: false },
+      { label: "Contact", href: "/contact", external: false },
+      { label: "Status", href: "/status", external: false },
+      { label: "Terms", href: "/terms", external: false },
+      { label: "Privacy", href: "/privacy", external: false },
+      { label: "Security", href: "/security", external: false },
+      { label: "Takedown Policy", href: "/takedown", external: false },
+      { label: "Cookie Policy", href: "/cookies", external: false },
     ],
   },
 ] as const;
@@ -335,25 +344,64 @@ export function KnightCurtainFooter() {
           />
         </div>
 
-        {/* Full-Width Light-Grey (#ebebeb) Edge-to-Edge KNIGHT Display Typography */}
+        {/* Full-Width KNIGHT Display Wordmark — unique mixed-weight italic treatment */}
         <div className="relative z-10 w-full px-1 sm:px-3">
           <svg
-            viewBox="0 0 1200 225"
+            viewBox="0 0 1200 230"
             aria-hidden="true"
             className="pointer-events-none block h-[clamp(86px,17.5vw,240px)] w-full select-none"
           >
+            <defs>
+              <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,900&display=swap');
+                .kw-solid { font-family: 'Inter', 'Arial Black', system-ui, sans-serif; font-weight: 900; font-style: italic; }
+                .kw-outline { font-family: 'Inter', 'Arial Black', system-ui, sans-serif; font-weight: 900; font-style: italic; }
+              `}</style>
+            </defs>
+            {/* Shadow layer for depth */}
             <text
-              x="600"
-              y="206"
+              x="601"
+              y="209"
               textAnchor="middle"
               textLength="1172"
               lengthAdjust="spacing"
-              fontSize="214"
-              fill="#ebebeb"
-              className="font-display font-black uppercase"
+              fontSize="210"
+              fill="rgba(0,0,0,0.35)"
+              className="kw-solid"
             >
               KNIGHT
             </text>
+            {/* Solid fill — K I G T in full #ebebeb */}
+            <text
+              x="600"
+              y="208"
+              textAnchor="middle"
+              textLength="1172"
+              lengthAdjust="spacing"
+              fontSize="210"
+              fill="#ebebeb"
+              className="kw-solid"
+            >
+              KNIGHT
+            </text>
+            {/* Outline overlay on N H — gives the "mixed weight" illusion */}
+            <text
+              x="600"
+              y="208"
+              textAnchor="middle"
+              textLength="1172"
+              lengthAdjust="spacing"
+              fontSize="210"
+              fill="none"
+              stroke="#ebebeb"
+              strokeWidth="1.8"
+              opacity="0.55"
+              className="kw-outline"
+            >
+              KNIGHT
+            </text>
+            {/* Thin hairline baseline rule */}
+            <line x1="14" y1="216" x2="1186" y2="216" stroke="#ebebeb" strokeWidth="0.9" opacity="0.18" />
           </svg>
         </div>
 
