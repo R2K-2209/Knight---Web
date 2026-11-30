@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SITE_SEO, getSiteUrl } from "@/lib/seo";
 
 const orbitron = Orbitron({
   weight: ["700", "800", "900"],
@@ -29,9 +30,45 @@ const silkscreen = Silkscreen({
 });
 
 export const metadata: Metadata = {
-  title: "Knight Browser — Child-Safe Browser With Built-In Protection",
-  description:
-    "Browse without fear. Knight Browser ships with SafeSearch ON, automatic image and text blurring, zero ads or trackers, and live Parent Dashboard sync.",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: SITE_SEO.defaultTitle,
+    template: SITE_SEO.titleTemplate,
+  },
+  description: SITE_SEO.description,
+  applicationName: SITE_SEO.brand,
+  keywords: [...SITE_SEO.keywords],
+  authors: [{ name: SITE_SEO.brand }],
+  creator: SITE_SEO.brand,
+  publisher: SITE_SEO.brand,
+  category: "Technology",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: SITE_SEO.brand,
+    title: SITE_SEO.defaultTitle,
+    description: SITE_SEO.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_SEO.defaultTitle,
+    description: SITE_SEO.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

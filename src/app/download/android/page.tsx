@@ -1,12 +1,29 @@
 import type { Metadata } from "next";
 import { DownloadOsPage } from "@/components/DownloadOsPage";
+import { INSTALLERS } from "@/config/knight";
+import {
+  buildDownloadJsonLd,
+  buildDownloadMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Download Knight Browser for Android",
-  description:
-    "Install Knight Browser on Android with built-in ad and tracker stripping, live blurring, and instant website blocking.",
-};
+export const metadata: Metadata = buildDownloadMetadata(
+  "android",
+  INSTALLERS.android,
+);
 
 export default function AndroidDownloadPage() {
-  return <DownloadOsPage os="android" />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            buildDownloadJsonLd("android", INSTALLERS.android),
+          ),
+        }}
+      />
+      <DownloadOsPage os="android" />
+    </>
+  );
 }

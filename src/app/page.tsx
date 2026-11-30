@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroTracerShell } from "@/components/HeroTracerShell";
 import { KnightSparkleField } from "@/components/KnightSparkleField";
 import { ScrollLockShield } from "@/components/ScrollLockShield";
@@ -13,10 +14,24 @@ import { PixelStatsBand } from "@/components/PixelStatsBand";
 import { FaqAccordionSection } from "@/components/FaqAccordionSection";
 import { KnightCurtainFooter } from "@/components/KnightCurtainFooter";
 import { ScrollTelemetryHud } from "@/components/ScrollTelemetryHud";
+import { FAQ_ITEMS } from "@/lib/phase4-trust";
+import { buildHomeJsonLd, serializeJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   return (
     <div className="knight-curtain-root relative bg-slate-surface text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(buildHomeJsonLd(FAQ_ITEMS)),
+        }}
+      />
       {/* Upper foreground curtain (no overflow clipping so sticky sections & view() timelines stay intact) */}
       <div className="knight-curtain-shadow relative z-[25] bg-slate-surface">
         <HeroTracerShell />

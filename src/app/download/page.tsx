@@ -1,12 +1,29 @@
 import type { Metadata } from "next";
 import { DownloadOsPage } from "@/components/DownloadOsPage";
+import { INSTALLERS } from "@/config/knight";
+import {
+  buildDownloadJsonLd,
+  buildDownloadMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Download Knight Browser for Windows",
-  description:
-    "Install Knight Browser on Windows 10 / 11 with built-in SafeSearch, live content blurring, zero trackers, and Parent Dashboard sync.",
-};
+export const metadata: Metadata = buildDownloadMetadata(
+  "windows",
+  INSTALLERS.windows,
+);
 
 export default function WindowsDownloadPage() {
-  return <DownloadOsPage os="windows" />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            buildDownloadJsonLd("windows", INSTALLERS.windows),
+          ),
+        }}
+      />
+      <DownloadOsPage os="windows" />
+    </>
+  );
 }

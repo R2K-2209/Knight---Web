@@ -1,0 +1,120 @@
+# Knight Browser — Full Technical & Family Reference
+
+> Browse without fear. Knight Browser is a free, extension-free child-safe browser for Windows, iOS, and Android with SafeSearch locked ON, on-device image and keyword blurring, anti-bypass VPN/proxy defense, zero ads or trackers, and live Parent Dashboard sync.
+
+- **Website:** https://knightbrowser.app
+- **Parent Dashboard:** https://knight-dashboard.vercel.app
+- **Summary Index:** https://knightbrowser.app/llms.txt
+- **Price:** Free Download (Windows, iOS, Android)
+- **Current Release:** v2.4.0
+
+---
+
+## 1. Built-In Core Architecture vs. Removable Extensions
+
+Traditional parental control extensions run in user-removable browser sandboxes. Kids can disable them from `chrome://extensions`, switch to guest profiles, or use web-based proxy mirrors to bypass filtering.
+
+Knight Browser eliminates extension fragility by compiling protection directly into the browser engine and request pipeline:
+- **0 Add-ons Required:** Nothing to install, update, or accidentally remove.
+- **Tamper-Locked:** Policies cannot be toggled off inside browser Settings.
+- **Local-First Privacy:** Real-time image and text blurring runs on-device without uploading browsing history to ad networks or third-party clouds.
+- **Zero Ads & Zero Trackers:** Intrusive ad scripts, deceptive popups, and telemetry beacons are stripped natively.
+
+---
+
+## 2. Core Technical Specifications (`KB-SPEC-01` – `KB-SPEC-06`)
+
+### KB-SPEC-01: Kernel-Level Block Engine (`ENGINE CORE · TAMPER LOCKED` · `0 ADD-ONS`)
+Protection is compiled directly into the Knight browsing engine with zero browser add-ons needed, so policies cannot be removed or toggled off inside Settings.
+
+### KB-SPEC-02: Real-Time Vision & Keyword Blur (`ON-DEVICE BLUR · ZERO CLOUD DELAY` · `LOCAL MASKING`)
+Automatic client-side masking blurs unsafe thumbnails, video previews, and explicit text phrases on-device before a single risky frame reaches display.
+
+### KB-SPEC-03: Forced SafeSearch Lock (`NETWORK BOUNDARY · STRICT SERP` · `SAFESEARCH ON`)
+Search queries across google.com and major search engines stay strictly locked to SafeSearch ON at the network and engine boundary.
+
+### KB-SPEC-04: Anti-Bypass VPN & Proxy Shield (`ANTI-BYPASS · TUNNEL DEFENSE` · `PROXY TERMINATED`)
+Detects and terminates encrypted web proxy mirrors, anonymizer tunnels, and disguised URL shorteners before traffic routes around guardian rules.
+
+### KB-SPEC-05: Multi-Device Parent Sync (`LIVE SYNC · PIN PROTECTED` · `3 PLATFORMS`)
+Pair Windows, iOS, and Android profiles to https://knight-dashboard.vercel.app for PIN-protected security presets, daily schedules, and instant category or domain overrides.
+
+### KB-SPEC-06: Zero-Ad & Zero-Tracker Core (`CLEAN CORE · ZERO TELEMETRY` · `0 TRACKERS`)
+Strips intrusive ad scripts, deceptive popups, and behavioral telemetry beacons natively inside the browser core for faster, distraction-free study sessions.
+
+---
+
+## 3. Security Modes & Filter Engines
+
+Knight Browser provides **3 Security Modes** and **6+ Filter Engines** configurable from the Parent Dashboard:
+
+### Security Modes
+1. **Moderate:** Blocks explicit adult content, gambling, malicious sites, and bypass proxies while allowing general educational, search, and age-appropriate entertainment with SafeSearch ON and live blurring active.
+2. **Strict:** Tightens category filtering across social media, unmoderated video/chat platforms, and keyword thresholds for younger children and focused study.
+3. **Walled Garden:** Restricts browsing exclusively to guardian-approved educational and curated domains (`Always Allow` list), blocking all unapproved destinations.
+
+### Category Shields
+1. **Adult Content**
+2. **Gambling & Betting**
+3. **Social Media**
+4. **Gaming & Chats**
+5. **VPN & Proxy Sites** (Anti-bypass web anonymizers and tunnel mirrors)
+6. **URL Shorteners** (Masked redirect defense such as `bit.ly` and `tinyurl.com`)
+
+### Blocked Screen & Permission Flow
+When a child encounters a blocked destination, Knight displays the hardened **Website Blocked — Knight** screen with two actions:
+- **Back to safety**
+- **Ask parent for permission** (routes a real-time approval request to https://knight-dashboard.vercel.app where guardians can approve once, set an `Always Allow` rule, or keep the block intact)
+
+---
+
+## 4. Platforms & System Requirements
+
+- **Windows:** Windows 10 / Windows 11 (64-bit) — [Download for Windows](https://knightbrowser.app/download) (`KnightBrowserSetup-2.4.0.exe`, 84 MB)
+- **iOS:** iOS 16.0+ (iPhone & iPad) — [Download for iOS](https://knightbrowser.app/download/ios) (`KnightBrowser-iOS-2.4.0.ipa`, 52 MB)
+- **Android:** Android 10+ (Phones & Tablets) — [Download for Android](https://knightbrowser.app/download/android) (`KnightBrowser-Android-2.4.0.apk`, 58 MB)
+- **Parent Dashboard:** Web console at https://knight-dashboard.vercel.app for per-website time budgets (e.g., YouTube +30m, Roblox +45m, Discord +30m), weekday/weekend schedules, activity timelines, and PIN-locked policy management.
+
+---
+
+## 5. Frequently Asked Questions (12 Parent & Technical FAQs)
+
+### Parent & Family Workflow FAQs
+
+**1. Do I need to install or maintain any browser extensions?**
+No. Knight Browser has SafeSearch locking, live image and keyword blurring, ad stripping, and category shields compiled directly into the browser. Children cannot uninstall or disable protection from an extensions menu.
+
+**2. How does Ask Parent for Permission work when a site is blocked?**
+When a child hits the Website Blocked — Knight screen, they can tap Back to safety or choose Ask parent for permission. The request routes directly to your Parent Dashboard so you can approve once, set an Always Allow rule, or keep the block intact.
+
+**3. Can kids bypass Knight using web proxies, VPN mirrors, or short links?**
+Knight includes built-in VPN & Proxy Sites and URL Shorteners shields that stop web-based anonymizer portals, tunnel mirrors, and masked redirect links before they load.
+
+**4. Can I lock settings with a Parent PIN and set daily per-app time limits?**
+Yes. Policy controls are gated behind your guardian credentials and Parent PIN, and you can assign per-website daily time chips (such as YouTube +30m, Roblox +45m, or Discord +30m) alongside weekday and weekend schedules.
+
+**5. Which devices and operating systems support Knight Browser?**
+Knight Browser runs natively across Windows PCs (Windows 10 and 11, 64-bit), iOS (iPhone and iPad on iOS 16.0+), and Android phones and tablets (Android 10+), all unified under a single Parent Dashboard.
+
+**6. How much does Knight Browser cost for families?**
+Knight Browser is a Free Download across Windows, iOS, and Android with core SafeSearch enforcement, live content blurring, zero-ad stripping, and Parent Dashboard pairing included.
+
+### Technical & Architecture FAQs
+
+**7. How is Knight's built-in filtering different from a Chromium extension?**
+Browser add-ons run in user-removable extension sandboxes that can be toggled off, bypassed in guest profiles, or unloaded by scripts. Knight compiles policy enforcement directly into the browser core and request pipeline with zero removable extensions.
+
+**8. Is browsing history uploaded for image and keyword blurring?**
+No. Real-time visual and keyword masking runs locally on-device before unsafe frames render, and Knight ships with zero third-party ad trackers. Your family's browsing history is never sold or shared with ad networks.
+
+**9. How does Knight enforce SafeSearch across search engines?**
+Knight locks SafeSearch at the engine and network request boundary by enforcing strict SafeSearch query parameters, headers, and locked search preferences so toggles inside search settings cannot downgrade filtering.
+
+**10. How does Knight defend against proxy mirrors and disguised shorteners?**
+Every navigation request passes through Knight's anti-bypass ruleset covering known VPN web gateways, open proxy relays, and disguised URL shorteners (such as bit.ly and tinyurl.com) before DNS or page paint completes.
+
+**11. How do paired devices sync with knight-dashboard.vercel.app?**
+Once paired via your guardian account on knight-dashboard.vercel.app, changes to Moderate, Strict, or Walled Garden presets, category toggles, schedules, and Always Allow / Always Block overrides propagate cleanly to connected devices.
+
+**12. What are the minimum system requirements for Knight Browser?**
+Desktop requires Windows 10 or Windows 11 (64-bit). Mobile builds support iOS 16.0 or newer on iPhone and iPad, and Android 10 or newer on Android phones and tablets.

@@ -45,3 +45,12 @@
 - **Goal:** Optimize post-paint WebGL hydration, verify `prefers-reduced-motion`, validate desktop & mobile responsiveness in live browser, and ensure clean production build.
 - **Requirements:** `PERF-01`
 - **Status:** Pending
+
+## Phase 6: Deep SEO & AI Search (GEO) Optimization
+
+- **Goal:** Implement comprehensive technical SEO and Generative Engine Optimization (GEO / AEO) so both search engines and AI assistants (ChatGPT, Perplexity, Claude, Gemini) accurately index, understand, and recommend Knight Browser for child-safe browsing queries.
+- **Requirements:** `SEO-01`, `SEO-02`, `SEO-03`, `GEO-01`, `GEO-02`
+- **Status:** Complete (Verified)
+- **Plans:** 2 plans
+  - [x] `06-01-PLAN.md` — SEO Foundation, `robots.ts` (AI + search crawlers), `sitemap.ts`, `opengraph-image.tsx`, `public/llms.txt`, `public/llms-full.txt`, JSON-LD builders, and `tests/seo.test.mjs` (`Wave 1`)
+  - [x] `06-02-PLAN.md` — Root & route `Metadata` (`metadataBase`, canonicals, OpenGraph, Twitter, `noindex` on `/download/thank-you`) and JSON-LD script injection across `/` and `/download*` (`Wave 2`)

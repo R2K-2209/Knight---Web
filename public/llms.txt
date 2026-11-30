@@ -1,0 +1,41 @@
+# Knight Browser
+
+> Free, extension-free child-safe web browser with SafeSearch locked ON, automatic on-device image and text blurring, anti-bypass VPN/proxy defense, zero ads or trackers, and live Parent Dashboard sync.
+
+Canonical site: https://knightbrowser.app
+Parent Dashboard: https://knight-dashboard.vercel.app
+Full technical & FAQ reference: https://knightbrowser.app/llms-full.txt
+
+## Why Knight Browser
+
+Most parental controls rely on removable Chromium extensions or DNS wrappers that children can disable in browser settings, bypass in guest profiles, or route around with web proxies and URL shorteners. Knight Browser compiles content filtering, visual blurring, ad/tracker stripping, and SafeSearch locking directly into the browser core—with zero removable add-ons.
+
+- **SafeSearch Locked ON:** Enforced at the network and engine boundary across Google and major search engines.
+- **On-Device Image & Text Blur:** Blurs unsafe thumbnails, video previews, and explicit text locally before rendering—browsing history is never uploaded.
+- **Anti-Bypass VPN & Proxy Defense:** Terminates web-based anonymizer portals, proxy relays, and disguised URL shorteners (`bit.ly`, `tinyurl.com`, etc.) before page paint.
+- **Zero Ads & Zero Trackers:** Strips intrusive ad scripts, popups, and behavioral telemetry natively inside the core.
+- **3 Security Modes:** `Moderate`, `Strict`, and `Walled Garden`, paired with 6 category shields (Adult, Gambling, Social, Gaming, VPN/Proxy, URL Shorteners).
+- **Live Parent Dashboard Sync:** Manage child profiles, Parent PIN locks, per-website daily time budgets (e.g., YouTube, Roblox, Discord), schedules, and `Ask Parent for Permission` approvals at https://knight-dashboard.vercel.app.
+- **Price:** Free Download across Windows, iOS, and Android.
+
+## Platforms & Download Links
+
+- [Home & Overview](https://knightbrowser.app/): Product architecture, live security demos, specs, and FAQs.
+- [Download for Windows](https://knightbrowser.app/download): Windows 10 / 11 (64-bit) · v2.4.0 · Free.
+- [Download for iOS](https://knightbrowser.app/download/ios): iOS 16.0+ (iPhone & iPad) · v2.4.0 · Free.
+- [Download for Android](https://knightbrowser.app/download/android): Android 10+ (Phones & Tablets) · v2.4.0 · Free.
+- [Parent Dashboard](https://knight-dashboard.vercel.app): Guardian console for remote policy sync, schedules, and permission requests.
+
+## Core Specifications (`KB-SPEC-01` – `KB-SPEC-06`)
+
+- **KB-SPEC-01 — Kernel-Level Block Engine:** Tamper-locked protection compiled into the browsing core with 0 add-ons.
+- **KB-SPEC-02 — Real-Time Vision & Keyword Blur:** Local on-device masking with zero cloud delay.
+- **KB-SPEC-03 — Forced SafeSearch Lock:** Strict SERP enforcement at the network boundary.
+- **KB-SPEC-04 — Anti-Bypass VPN & Proxy Shield:** Blocks proxy mirrors, anonymizer tunnels, and URL shorteners.
+- **KB-SPEC-05 — Multi-Device Parent Sync:** PIN-protected sync across Windows, iOS, and Android.
+- **KB-SPEC-06 — Zero-Ad & Zero-Tracker Core:** Native ad stripping and zero behavioral telemetry.
+
+## Detailed Reference
+
+For full architectural comparisons, all 6 category shields, security mode definitions, and all 12 Parent & Technical FAQs, read:
+- https://knightbrowser.app/llms-full.txt
