@@ -81,17 +81,15 @@ export function KnightLogoMark({
       className={`relative inline-flex items-center gap-2.5 select-none ${className}`}
     >
       <span className="relative inline-flex items-center justify-center">
-        <KnightEmblemSvg className="h-7 w-6 text-current" />
-        {glitchActive ? (
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 flex items-center justify-center text-electric ${
-              hovered ? "translate-x-[1.5px] opacity-75" : "knight-logo-scan"
-            }`}
-          >
-            <KnightEmblemSvg className="h-7 w-6" />
-          </span>
-        ) : null}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo-crest.png"
+          alt=""
+          aria-hidden="true"
+          className={`pointer-events-none block h-9 w-[30px] select-none object-contain transition-transform duration-200 sm:h-10 sm:w-[34px] ${
+            glitchActive && hovered ? "scale-[1.04]" : ""
+          }`}
+        />
       </span>
       {showWordmark ? (
         <span className="relative inline-flex items-center">
